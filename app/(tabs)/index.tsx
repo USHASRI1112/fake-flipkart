@@ -1,4 +1,4 @@
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -36,6 +36,12 @@ export default function HomeScreen() {
       contentContainerStyle={[styles.content, { paddingTop: insets.top + 12 }]}
       showsVerticalScrollIndicator={false}
     >
+      <Image
+        source={require('../../assets/logo-transparent.png')}
+        style={styles.brandLogo}
+        resizeMode="contain"
+        accessibilityLabel="Fake Flipkart"
+      />
       <Pressable onPress={() => router.push('/search')} style={styles.searchHero}>
         <Ionicons name="search" size={20} color={COLORS.primary} />
         <Text style={styles.searchText}>Search Products</Text>
@@ -94,6 +100,11 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 16,
     paddingBottom: 28,
+  },
+  brandLogo: {
+    width: 200,
+    height: 66,
+    marginBottom: 8,
   },
   searchHero: {
     backgroundColor: COLORS.card,

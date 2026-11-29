@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { COLORS } from '../services/theme';
 
@@ -100,12 +99,12 @@ export function AppLaunchAnimation({ onDone }: Props) {
           },
         ]}
       >
-        <View style={styles.brandRing}>
-          <View style={styles.brandCore}>
-            <MaterialCommunityIcons name="shopping-outline" size={34} color={COLORS.primary} />
-          </View>
-        </View>
-        <Text style={styles.title}>Fake Flipkart</Text>
+        <Image
+          source={require('../assets/logo-transparent.png')}
+          style={styles.brandLogo}
+          resizeMode="contain"
+          accessibilityLabel="Fake Flipkart"
+        />
         <Text style={styles.subtitle}>Loaded for mobile, food, and everything in between.</Text>
 
         <View style={styles.chipsRow}>
@@ -179,27 +178,11 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 12 },
     elevation: 8,
   },
-  brandRing: {
-    width: 92,
-    height: 92,
-    borderRadius: 92,
-    backgroundColor: `${COLORS.primary}10`,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  brandCore: {
-    width: 66,
-    height: 66,
-    borderRadius: 66,
-    backgroundColor: `${COLORS.secondary}CC`,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    marginTop: 18,
-    fontSize: 24,
-    fontWeight: '900',
-    color: COLORS.text,
+  brandLogo: {
+    width: '100%',
+    maxWidth: 300,
+    height: 100,
+    marginBottom: 14,
   },
   subtitle: {
     marginTop: 6,
